@@ -555,7 +555,7 @@ Tema 1<br />Tema2<br />Tema 3<br />Tema 4</h5>') . '<br />' . htmlspecialchars('
 
 		print 'Día <select name="dia">';
 		for ($y = 1; $y <= 31; $y++) {
-			if ($cronicas->dia == $y) {
+			if ($cronicas->dia == $y || (empty($cronicas->dia) && $y == date('j'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 			} else {
 				print '<option value="' . $y . '">' . $y . '</option>';
@@ -565,7 +565,7 @@ Tema 1<br />Tema2<br />Tema 3<br />Tema 4</h5>') . '<br />' . htmlspecialchars('
 
 		print 'Mes <select name="mes">';
 		for ($y = 1; $y <= 12; $y++) {
-			if ($cronicas->mes == $y) {
+			if ($cronicas->mes == $y || (empty($cronicas->mes) && $y == date('n'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 			} else {
 				print '<option value="' . $y . '">' . $y . '</option>';
@@ -575,7 +575,7 @@ Tema 1<br />Tema2<br />Tema 3<br />Tema 4</h5>') . '<br />' . htmlspecialchars('
 
 		print 'Año <select name="anydata">';
 		for ($y = 2026; $y <= 2027; $y++) {
-			if ($cronicas->anydata == $y) {
+			if ($cronicas->anydata == $y || (empty($cronicas->anydata) && $y == date('Y'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 
 			} else {

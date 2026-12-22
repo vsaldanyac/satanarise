@@ -597,7 +597,7 @@
 
 			print 'Día <select name="dia">';
 			for ($y = 1; $y <= 31; $y++) {
-				if ($entrevista->dia == $y) {
+				if ($entrevista->dia == $y || (empty($entrevista->dia) && $y == date('j'))) {
 					print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 				} else {
 					print '<option value="' . $y . '">' . $y . '</option>';
@@ -607,7 +607,7 @@
 
 			print 'Mes <select name="mes">';
 			for ($y = 1; $y <= 12; $y++) {
-				if ($entrevista->mes == $y) {
+				if ($entrevista->mes == $y || (empty($entrevista->mes) && $y == date('n'))) {
 					print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 				} else {
 					print '<option value="' . $y . '">' . $y . '</option>';
@@ -617,7 +617,7 @@
 
 			print 'Año <select name="anydata">';
 			for ($y = 2026; $y <= 2027; $y++) {
-				if ($entrevista->anydata == $y) {
+				if ($entrevista->anydata == $y || (empty($entrevista->anydata) && $y == date('Y'))) {
 					print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 
 				} else {

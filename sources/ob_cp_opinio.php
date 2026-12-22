@@ -268,7 +268,7 @@ class ob_cp_opinio
 
 		print 'Día <select name="dia">';
 		for ($y = 1; $y <= 31; $y++) {
-			if ($opinio->dia == $y) {
+			if ($opinio->dia == $y || (empty($opinio->dia) && $y == date('j'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 			} else {
 				print '<option value="' . $y . '">' . $y . '</option>';
@@ -278,7 +278,7 @@ class ob_cp_opinio
 
 		print 'Mes <select name="mes">';
 		for ($y = 1; $y <= 12; $y++) {
-			if ($opinio->mes == $y) {
+			if ($opinio->mes == $y || (empty($opinio->mes) && $y == date('n'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 			} else {
 				print '<option value="' . $y . '">' . $y . '</option>';
@@ -288,7 +288,7 @@ class ob_cp_opinio
 
 		print 'Año <select name="anydata">';
 		for ($y = 2026; $y <= 2027; $y++) {
-			if ($opinio->anydata == $y) {
+			if ($opinio->anydata == $y || (empty($opinio->anydata) && $y == date('Y'))) {
 				print '<option selected="selected" value="' . $y . '">' . $y . '</option>';
 
 			} else {
