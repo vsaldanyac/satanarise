@@ -79,6 +79,31 @@ class ob_page
 		return $this->$name;
 	}
 
+	/* URL canonica: nomes ln, sec, type, id i tit. Elimina pnt, noticia, filtres i qualsevol altre parametre */
+	public function canonical_url()
+	{
+		$params = ['ln' => $this->leng, 'sec' => $this->section];
+		$home = $this->section == 'inicio' || $this->section == 'inici';
+		if (
+			!$home &&
+			isset($_GET['type']) &&
+			in_array($_GET['type'], ['entrada', 'entradas', 'agenda', 'all'], true)
+		) {
+			$params['type'] = $_GET['type'];
+		}
+		if (!$home && isset($_GET['id']) && ctype_digit((string) $_GET['id'])) {
+			$params['id'] = $_GET['id'];
+		}
+		if (
+			in_array($this->section, ['pagina', 'concurs', 'concurso'], true) &&
+			isset($_GET['tit']) &&
+			is_string($_GET['tit'])
+		) {
+			$params['tit'] = $_GET['tit'];
+		}
+		return 'https://www.satanarise.com/index.php?' . http_build_query($params, '', '&');
+	}
+
 	public function print_metas()
 	{
 		print '<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />' .
@@ -89,15 +114,19 @@ class ob_page
 			"\n" .
 			'<meta property="og:type" content="Metal webzine" />' .
 			"\n" .
-			'<meta property="og:url" content="http://' .
-			$_SERVER['HTTP_HOST'] .
-			$_SERVER['REQUEST_URI'] .
-			'" />';
-		'<meta property="og:site_name" content="Satan Arise"/>' .
+			'<link rel="canonical" href="' .
+			htmlspecialchars($this->canonical_url()) .
+			'" />' .
+			"\n" .
+			'<meta property="og:url" content="' .
+			htmlspecialchars($this->canonical_url()) .
+			'" />' .
+			"\n" .
+			'<meta property="og:site_name" content="Satan Arise"/>' .
 			'<meta property="fb:admins" content="1577671298,1527691405" />
 			<meta property="og:description" content="' .
-			$this->description .
-			'"
+			htmlspecialchars($this->description) .
+			'" />
 			<meta name="keywords" content="Metal, reviews, críticas, entrevistas, noticias, power, viking, death, heavy, trash, black, gothic, gotico, progresive, progresivo" />
 			<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />' .
 			"\n";

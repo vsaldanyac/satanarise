@@ -144,7 +144,7 @@ class ob_noticias_web
             $section .
             '&id=' .
             $noticia->id .
-            '&noticia=' .
+            '&amp;noticia=' .
             urlencode($noticia->titol) .
             '"> ' .
             $noticia->titol .
@@ -344,7 +344,7 @@ class ob_noticias_web
             $section .
             '&id=' .
             $noticia->id .
-            '&noticia=' .
+            '&amp;noticia=' .
             urlencode($noticia->titol) .
             '"> ' .
             $titolAux .
@@ -356,7 +356,7 @@ class ob_noticias_web
             $section .
             '&id=' .
             $noticia->id .
-            '&noticia=' .
+            '&amp;noticia=' .
             urlencode($noticia->titol) .
             '" title="' .
             $noticia->titol .

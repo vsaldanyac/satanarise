@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.satanarise.com/sitemap.xml
+Sitemap: https://www.satanarise.com/sitemap.php

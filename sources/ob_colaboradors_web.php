@@ -285,7 +285,7 @@
 				$section='noticies';
 				break;
 			}
-			print '<h1><a class="linkk" href="index.php?ln='.$noticia->idioma.'&sec='.$section.'&id='.$noticia->id.'&noticia='.(urlencode($noticia->titol)).'"> '.$noticia->titol.'</a></h1>';
+			print '<h1><a class="linkk" href="index.php?ln='.$noticia->idioma.'&sec='.$section.'&id='.$noticia->id.'&amp;noticia='.(urlencode($noticia->titol)).'"> '.$noticia->titol.'</a></h1>';
 			$noticia->texte=$this->tractar_tag_link(2,$noticia->texte);
 			print '<p>'.substr($noticia->texte,0,115).'...</p>';
 			if (($control_tags%2!=0) || ($control_tags==($this->numero_resultats-1))) {
