@@ -704,7 +704,7 @@ class cp_propers_concerts
 
 			print 'Año <select name="any_' . $i . '">';
 			if ($this->formulari_1_ok) {
-				$contingut_camp = 2026;
+				$contingut_camp = 2027;
 			} else {
 				$contingut_camp = $this->dades->concerts[$i]->any;
 			}

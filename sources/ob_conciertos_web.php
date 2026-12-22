@@ -526,8 +526,7 @@ class ob_conciertos_web
 					print '<img src="pics/conc/' . $cartell_to_use . '" ' . $tam_imp . ' alt="' . $this->concert_data->grups . '" />';
 				}
 
-				$this->concert_data->dataIn = $this->timestamp_a_data($this->concert_data->dateIn);
-				print '<div class="data_con">' . $this->concert_data->dataIn . '</div>';
+				print '<div class="data_con">' . $this->concert_data->data . '</div>';
 				print '<h1>';
 				switch ($this->concert_data->tipus) {
 					case '1':

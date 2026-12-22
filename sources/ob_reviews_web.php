@@ -416,8 +416,8 @@ class ob_reviews_web
 				if ($this->numero_resultats>0) print '</div>';
 			}
 			/* per mes vistes aquest any' */
-			$any=2026;
-			$any2=2025;
+			$any=2027;
+			$any2=2026;
 			$query="select reviews.link, reviews.banda, reviews.disc, reviews.portada, estil.estil from reviews left join estil on reviews.idestil=estil.idestil where reviews.idreviews <> ".$review->id." and (reviews.any='".$any."' or reviews.any='".$any2."') order by reviews.vistes desc limit 0, 10";
 			$this->resultat_consulta=$bd->query($query);
             
